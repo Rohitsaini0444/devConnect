@@ -14,6 +14,8 @@ const connectDB = require('./config/database');
 const {startWeeklyReportsScheduler} = require('./helpers/reports');
 const httpLogger =  require("./middlewares/httpLogger");
 const logger = require("./config/logger");
+const initializeSocket = require('./utils/socket');
+const server = require('http').createServer(app);
 
 logger.info("Application initialization started");
 process.on("uncaughtException", (err) => {
@@ -46,12 +48,15 @@ app.use('/payment', paymentRoutes);
 connectDB().then(() => {
   logger.info("Database connection established");
 
-  app.listen(process.env.PORT || 3000, () => {
+  server.listen(process.env.PORT || 3000, () => {
     const port = process.env.PORT || 3000;
     logger.info({ port }, "Server listening");
   });
+  initializeSocket(server);
   startWeeklyReportsScheduler();
   logger.info("Weekly reports scheduler started");
 }).catch((err) => {
   logger.error({ err }, "Database connection failed");
 });
+
+module.exports = server;
