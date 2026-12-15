@@ -169,6 +169,56 @@ async function startServer() {
 }
 
 // --------------------------------------------------
+// GRACEFUL SHUTDOWN
+// --------------------------------------------------
+
+async function shutdown(signal) {
+  if (isShuttingDown) return;
+
+  isShuttingDown = true;
+
+  logger.info({ signal }, 'Shutdown initiated');
+
+  const forceExitTimer = setTimeout(() => {
+    logger.fatal('Graceful shutdown timed out');
+    process.exit(1);
+  }, 10000);
+
+  forceExitTimer.unref();
+
+  try {
+    // Stop accepting new HTTP connections.
+    if (server.listening) {
+      await new Promise((resolve, reject) => {
+        server.close(err => {
+          if (err) return reject(err);
+          resolve();
+        });
+      });
+    }
+
+    // Close MongoDB connection.
+    const mongoose = require('mongoose');
+    await mongoose.disconnect();
+
+    logger.info('DevConnect shutdown completed');
+
+    clearTimeout(forceExitTimer);
+    process.exit(0);
+
+  } catch (err) {
+    logger.error({ err }, 'Error during shutdown');
+
+    clearTimeout(forceExitTimer);
+    process.exit(1);
+  }
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+
+
+// --------------------------------------------------
 // PROCESS ERROR HANDLING
 // --------------------------------------------------
 
