@@ -1,64 +1,192 @@
+
 const express = require('express');
-const app = express();
-var cors = require('cors');
-require('dotenv').config();
-const { userAuth } = require('./middlewares/auth');
+const cors = require('cors');
 const cookieParser = require('cookie-parser');
-const User = require('./models/user');
+const http = require('http');
+require('dotenv').config();
+
+// Middlewares
+const { userAuth } = require('./middlewares/auth');
+const httpLogger = require('./middlewares/httpLogger');
+
+// Routes
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');
 const requestRoutes = require('./routes/requests');
 const userRoutes = require('./routes/user');
 const paymentRoutes = require('./routes/payment');
-const chatRoutes = require('./routes/chat');
+
+// Database
 const connectDB = require('./config/database');
-const {startWeeklyReportsScheduler} = require('./helpers/reports');
-const httpLogger =  require("./middlewares/httpLogger");
-const logger = require("./config/logger");
+
+// Helpers and utilities
+const { startWeeklyReportsScheduler } = require('./helpers/reports');
 const initializeSocket = require('./utils/socket');
-const server = require('http').createServer(app);
 
-logger.info("Application initialization started");
-process.on("uncaughtException", (err) => {
-  logger.fatal({ err }, "Uncaught exception");
-  process.exit(1);
-});
+// Logger
+const logger = require('./config/logger');
 
-process.on("unhandledRejection", (reason) => {
-  logger.error({ err: reason }, "Unhandled promise rejection");
-});
+const app = express();
+const server = http.createServer(app);
 
-app.use(httpLogger);
+const PORT = Number(process.env.PORT) || 3000;
+
+// --------------------------------------------------
+// CORS CONFIGURATION
+// --------------------------------------------------
+
+const allowedOrigins = (
+  process.env.WHITE_LISTED_URLS || 'http://localhost:5173'
+)
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean);
 
 app.use(cors({
-  origin: process.env.WHITE_LISTED_URLS?.split(',') || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests without an Origin header.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    logger.warn({ origin }, 'Blocked by CORS policy');
+
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS']
 }));
 
-app.use(express.json());
+// --------------------------------------------------
+// GLOBAL MIDDLEWARE
+// --------------------------------------------------
+
+app.use(httpLogger);
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+
 app.use(cookieParser());
 
-app.use('/auth', authRoutes);
-app.use('/profile',userAuth, profileRoutes);
-app.use('/request', userAuth, requestRoutes);
-app.use('/user', userAuth, userRoutes); 
-app.use('/payment', paymentRoutes);
-app.use('/chat', userAuth, chatRoutes);
+// --------------------------------------------------
+// HEALTH CHECK
+// --------------------------------------------------
 
-
-connectDB().then(() => {
-  logger.info("Database connection established");
-
-  server.listen(process.env.PORT || 3000, () => {
-    const port = process.env.PORT || 3000;
-    logger.info({ port }, "Server listening");
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'OK',
+    service: 'DevConnect backend',
+    timestamp: new Date().toISOString()
   });
-  initializeSocket(server);
-  startWeeklyReportsScheduler();
-  logger.info("Weekly reports scheduler started");
-}).catch((err) => {
-  logger.error({ err }, "Database connection failed");
 });
 
-module.exports = server;
+// --------------------------------------------------
+// API ROUTES
+// --------------------------------------------------
+
+app.use('/auth', authRoutes);
+
+app.use('/profile', userAuth, profileRoutes);
+
+app.use('/request', userAuth, requestRoutes);
+
+app.use('/user', userAuth, userRoutes);
+
+app.use('/payment', paymentRoutes);
+
+// --------------------------------------------------
+// 404 HANDLER
+// --------------------------------------------------
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found'
+  });
+});
+
+// --------------------------------------------------
+// GLOBAL ERROR HANDLER
+// --------------------------------------------------
+
+app.use((err, req, res, next) => {
+  logger.error({ err }, 'Request error');
+
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  const statusCode = err.status || err.statusCode || 500;
+
+  res.status(statusCode).json({
+    success: false,
+    message: statusCode >= 500
+      ? 'Internal server error'
+      : err.message
+  });
+});
+
+// --------------------------------------------------
+// START APPLICATION
+// --------------------------------------------------
+
+let isShuttingDown = false;
+
+async function startServer() {
+  try {
+    logger.info('DevConnect application initialization started');
+
+    // Connect MongoDB before accepting traffic.
+    await connectDB();
+
+    logger.info('MongoDB connection established');
+
+    // Initialize Socket.IO before listening.
+    initializeSocket(server);
+
+    // Start weekly reports scheduler.
+    startWeeklyReportsScheduler();
+
+    // Start HTTP server.
+    await new Promise((resolve, reject) => {
+      server.once('error', reject);
+
+      server.listen(PORT, '0.0.0.0', () => {
+        server.removeListener('error', reject);
+        resolve();
+      });
+    });
+
+    logger.info(
+      { port: PORT },
+      'DevConnect server started successfully'
+    );
+
+  } catch (err) {
+    logger.fatal({ err }, 'DevConnect startup failed');
+    process.exit(1);
+  }
+}
+
+// --------------------------------------------------
+// PROCESS ERROR HANDLING
+// --------------------------------------------------
+
+process.on('unhandledRejection', (reason) => {
+  logger.fatal({ err: reason }, 'Unhandled promise rejection');
+
+  // Treat an unhandled rejection as a fatal application error.
+  shutdown('unhandledRejection');
+});
+
+process.on('uncaughtException', (err) => {
+  logger.fatal({ err }, 'Uncaught exception');
+
+  // Do not continue running in an unknown application state.
+  shutdown('uncaughtException');
+});
+
+
+startServer();
+
+module.exports = { app, server };
