@@ -1,5 +1,6 @@
 const socket = require('socket.io');
 const logger = require('../config/logger');
+const { storeMessage } = require('../services/chatService');
 
 const initializeSocket = (server) => {
     try {
@@ -34,18 +35,22 @@ const initializeSocket = (server) => {
                 logger.error(`Socket.IO error: ${error}`);
             });
 
-            socket.on('sendMessage', ({ name, userId, targetUserId, text }) => {
+            socket.on('sendMessage', async ({ userId, targetUserId, text }) => {
                 const roomId = [userId, targetUserId].sort().join('_');
                 const sentAt = new Date().toISOString();
-                logger.info(`Message from ${name} to room ${roomId}`);
                 io.to(roomId).emit('receiveMessage', {
-                    id: `${socket.id}-${sentAt}`,
-                    name,
-                    userId,
-                    targetUserId,
+                    senderId: userId,
                     text,
-                    sentAt,
+                    id: `${socket.id}-${sentAt}`,
+                    createdAt: sentAt,
+                    updatedAt: sentAt
                 });
+                try {
+                    await storeMessage(userId, targetUserId, text);
+                } catch (error) {
+                    logger.error(`Failed to store message in DB: ${error}`);
+                    return;
+                }
             });
         });
 

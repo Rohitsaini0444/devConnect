@@ -10,6 +10,7 @@ const profileRoutes = require('./routes/profile');
 const requestRoutes = require('./routes/requests');
 const userRoutes = require('./routes/user');
 const paymentRoutes = require('./routes/payment');
+const chatRoutes = require('./routes/chat');
 const connectDB = require('./config/database');
 const {startWeeklyReportsScheduler} = require('./helpers/reports');
 const httpLogger =  require("./middlewares/httpLogger");
@@ -43,6 +44,7 @@ app.use('/profile',userAuth, profileRoutes);
 app.use('/request', userAuth, requestRoutes);
 app.use('/user', userAuth, userRoutes); 
 app.use('/payment', paymentRoutes);
+app.use('/chat', userAuth, chatRoutes);
 
 
 connectDB().then(() => {
