@@ -15,6 +15,7 @@ const profileRoutes = require('./routes/profile');
 const requestRoutes = require('./routes/requests');
 const userRoutes = require('./routes/user');
 const paymentRoutes = require('./routes/payment');
+const chatRoutes = require('./routes/chat');
 
 // Database
 const connectDB = require('./config/database');
@@ -71,8 +72,15 @@ app.use(cookieParser());
 // --------------------------------------------------
 // HEALTH CHECK
 // --------------------------------------------------
+let isShuttingDown = false;
 
 app.get('/health', (req, res) => {
+  if (isShuttingDown) {
+    return res.status(503).json({
+      status: 'SHUTTING_DOWN'
+    });
+  }
+
   res.status(200).json({
     status: 'OK',
     service: 'DevConnect backend',
@@ -93,6 +101,8 @@ app.use('/request', userAuth, requestRoutes);
 app.use('/user', userAuth, userRoutes);
 
 app.use('/payment', paymentRoutes);
+
+app.use('/chat', userAuth, chatRoutes);
 
 // --------------------------------------------------
 // 404 HANDLER
@@ -130,8 +140,6 @@ app.use((err, req, res, next) => {
 // START APPLICATION
 // --------------------------------------------------
 
-let isShuttingDown = false;
-
 async function startServer() {
   try {
     logger.info('DevConnect application initialization started');
@@ -145,6 +153,8 @@ async function startServer() {
     initializeSocket(server);
 
     // Start weekly reports scheduler.
+    // TODO (SCALABILITY): Before running multiple DevConnect instances/replicas if i got with microservices architecture,
+    //  then this scheduler should be moved to a separate service to avoid duplicate reports.
     startWeeklyReportsScheduler();
 
     // Start HTTP server.
