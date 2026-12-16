@@ -1,0 +1,641 @@
+BOLD::: Backend Architecture
+Less
+Next.js
+PostgreSQL
+Python
+SQL Server
+Solid
+Code Quality
+artificial intelligence
+AI
+Solr
+adaptability
+backlog
+coding
+digital products
+end-to-end
+growth
+platform services
+problem
+product
+quality assurance
+self
+solutions
+status
+transactions
+
+KAKE:Claude
+Copilot
+Cursor
+Google Cloud
+GraphQL
+Software Engineering
+Solid
+verbal communication skills
+E-commerce
+artificial intelligence
+AI
+GCP
+Debugging
+best practices
+cloud infrastructure
+end-to-end
+fast-growing
+fast-paced
+growth
+infrastructure
+issues
+modelling
+nosql
+problem
+product
+written
+
+BIRLA SOFT:: authorization
+continuous deployment
+documentation
+encryption
+http
+http methods
+jenkins
+monitoring
+restful
+status
+swagger
+
+Flexiple: Authorization
+Go
+Golang
+Google Cloud
+Software Engineering
+artificial intelligence
+AI
+GCP
+Debugging
+end-to-end
+issues
+problem
+reactjs
+
+AI Agents
+PostgreSQL
+Version Control
+artificial intelligence
+AI
+Debugging
+solutions
+
+Happiest Mind:: Backend Development
+Design Patterns
+Rollup
+SOLID Principles
+Solid
+Version Control
+Webpack
+analytical skills
+verbal communication skills
+Agile Methodologies
+Clean Code
+Gaming
+Debugging
+best practices
+grunt
+issues
+npm
+object-oriented
+problem
+self
+software development
+solutions
+stakeholders
+written
+
+Tricog health::
+API Design
+Google Cloud
+Kubernetes
+Performance Optimization
+PostgreSQL
+RESTful API
+Software Engineering
+Solid
+analytical skills
+Code Quality
+Mentoring
+Root Cause Analysis
+artificial intelligence
+AI
+GCP
+Debugging
+best practices
+complex issues
+end-to-end
+integration testing
+issues
+product
+release
+restful
+scope
+solutions
+stakeholders
+unit and integration testing
+Soft Skills
+1/7
+✓ communication
+Team Collaboration
+Decision Making
+collaboration
+decision-making
+Coaching
+Execution
+
+Accessibility
+Computer Vision
+Design Systems
+Next.js
+PostgreSQL
+Responsive Design
+SOAP
+analytical skills
+B2B
+Enterprise Software
+Lean
+SAFe
+SaaS
+Serverless
+artificial intelligence
+AI
+cdn
+end-to-end
+feedback
+http
+latency
+multi-tenant
+open source
+playbook
+postgres
+problem
+startup
+status
+strategy
+streaming
+url
+validation
+written
+xml
+
+API Design
+Authorization
+Backend Development
+Containerization
+Database Design
+Encryption
+Google Cloud
+GraphQL
+Koa
+Kubernetes
+Machine Learning
+Performance Optimization
+PostgreSQL
+User Experience
+Version Control
+Web Security
+Streaming Protocols
+artificial intelligence
+ux
+AI
+GCP
+Debugging
+automation tools
+best practices
+business processes
+documentation
+feedback
+information technology
+integration testing
+issues
+latency
+metrics
+restful
+role-based access
+routing
+scrum methodologies
+solutions
+streaming
+unit and integration testing
+validation
+Soft Skills
+1/10
+✓ communication
+Design Thinking
+Team Collaboration
+collaboration
+Innovation
+creativity
+innovative
+troubleshooting
+Execution
+Ownership
+
+Accessibility
+DDD
+DynamoDB
+Embedding
+Jenkins
+Terraform
+Three.js
+Vite
+GitHub Actions
+Infrastructure as Code
+artificial intelligence
+AI
+coding
+data visualization
+ecs
+end-to-end
+infrastructure
+infrastructure-as-code
+merchandising
+npm
+problem
+product
+scope
+stakeholders
+Soft Skills
+0/1
+Execution
+
+best practices
+compliance
+cross-functionally
+end-to-end
+growth
+high availability
+infrastructure
+linux
+object-oriented
+object-oriented programming
+product
+qa
+restful
+saas
+security compliance
+solutions
+version control
+Soft Skills
+0/1
+Execution
+
+API Design
+Next.js
+PostgreSQL
+Software Engineering
+Solid
+Code Quality
+EdTech
+artificial intelligence
+AI
+Debugging
+automated testing
+coding
+issues
+problem
+product
+solutions
+written
+Soft Skills
+1/3
+✓ communication
+written communication
+Ownership
+
+Accessibility
+BDD
+Browser Compatibility
+Design Patterns
+HTTPS
+Responsive Design
+Test-Driven Development
+Cross-browser Compatibility
+E-commerce
+SAFe
+TDD
+artificial intelligence
+AI
+adaptability
+cloud infrastructure
+entrepreneurial
+founder
+growth
+infrastructure
+issues
+legal
+nodejs
+product
+solutions
+status
+vision
+Soft Skills
+0/8
+Team Collaboration
+collaboration
+strategic thinking
+Innovation
+creativity
+strategic
+Execution
+Ownership
+
+Backend Development
+Design Patterns
+Rollup
+SOLID Principles
+Solid
+Version Control
+Webpack
+analytical skills
+verbal communication skills
+Agile Methodologies
+Clean Code
+Gaming
+Debugging
+best practices
+grunt
+issues
+npm
+object-oriented
+problem
+self
+software development
+solutions
+stakeholders
+written
+Soft Skills
+1/6
+✓ communication
+Problem Solving
+Innovation
+analytical
+creativity
+problem-solving
+
+Kafka
+Machine Learning
+Performance Optimization
+Responsive Design
+artificial intelligence
+AI
+ML
+basic
+consulting
+data visualization
+end-to-end
+json
+monitoring
+software development
+solutions
+strategy
+xml
+Soft Skills
+0/11
+Project Management
+Team Collaboration
+collaboration
+strategic thinking
+teamwork
+Innovation
+innovative
+strategic
+Execution
+Ownership
+Hiring
+
+analytical skills
+automated testing
+best practices
+debugging
+design patterns
+documentation
+end-to-end
+infrastructure
+infrastructure-as-code
+nosql
+problem
+product
+qa
+release
+restful
+solutions
+stakeholders
+Soft Skills
+1/8
+✓ Communication
+Problem Solving
+analytical
+continuous improvement
+mentoring
+problem-solving
+Coaching
+Execution
+
+Backend Development
+Containerization
+GraphQL
+Kafka
+Kubernetes
+PostgreSQL
+Responsive Design
+Solid
+TailwindCSS
+Blockchain
+GitHub Actions
+GitLab CI
+automated testing
+best practices
+cryptocurrency
+ecs
+gitlab
+nosql
+product
+rds
+software development
+streaming
+
+Backend Development
+Containerization
+GraphQL
+Kafka
+Kubernetes
+Microsoft Azure
+Software Engineering
+Blockchain
+FinTech
+Mentoring
+Performance Tuning
+artificial intelligence
+Data Science
+Debugging
+adaptability
+coding
+consulting
+documentation
+end-to-end
+interpersonal skills
+issues
+monitoring
+nodejs
+research and development
+restful
+self
+self-starter
+solutions
+status
+tuning
+
+Prototyping
+Solid
+Code Quality
+Kanban
+artificial intelligence
+AI
+adaptability
+automated tests
+business strategy
+coding
+documentation
+infrastructure
+issues
+problem
+release
+specification
+specification development
+stakeholders
+strategy
+Soft Skills
+0/6
+Decision Making
+Problem Solving
+decision-making
+problem-solving
+Execution
+Ownership
+
+Angular
+Code Review
+Design Systems
+Kubernetes
+PHP
+Software Engineering
+analytical skills
+Code Quality
+Mentoring
+Serverless
+Technical Leadership
+artificial intelligence
+AI
+Debugging
+adaptability
+basic
+best practices
+c
+coding
+communicate
+distributed applications
+documentation
+fast-growing
+growth
+issues
+monitoring
+nosql
+problem
+product
+product management
+self
+software development
+solutions
+stakeholders
+Soft Skills
+1/13
+✓ communication
+Problem Solving
+leadership
+stakeholder communication
+Continuous Improvement
+analytical
+stakeholder management
+troubleshooting
+problem-solving
+Coaching
+Execution
+Ownership
+Hiring
+
+Code Review
+Data Structures
+Encryption
+Kafka
+Microsoft Azure
+PostgreSQL
+RabbitMQ
+System Architecture
+Agile Methodologies
+Blockchain
+FinTech
+Performance Tuning
+Debugging
+basic
+coding
+documentation
+end-to-end
+issues
+latency
+nodejs
+problem
+product
+restful
+solutions
+stakeholders
+tuning
+twilio
+writing
+
+Frontend Development
+Performance Optimization
+
+Angular
+Google Cloud
+Jenkins
+Kubernetes
+Linux
+RabbitMQ
+SOAP
+Shell
+UX Design
+analytical skills
+SaaS
+ux
+bootstrap
+coding
+compliance
+data processing
+fast-growing
+fast-paced
+json
+market
+problem
+product
+product design
+software development
+solutions
+ui/ux
+web services
+written
+xml
+Soft Skills
+1/6
+✓ communication
+Problem Solving
+leadership
+written communication
+analytical
+problem-solving
